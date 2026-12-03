@@ -1,0 +1,60 @@
+{
+  "name": "eugene-erg/messageformat2-parser",
+  "description": "Unicode MessageFormat 2 (MF2) for PHP: parses messages into the interchange data model, checks data model errors, writes messages back",
+  "type": "library",
+  "license": "MIT",
+  "autoload": {
+    "psr-4": {
+      "EugeneErg\\MessageFormat2\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
+  },
+  "minimum-stability": "stable",
+  "require": {
+    "php": "^8.2",
+    "eugene-erg/peg-parser": "^1.0"
+  },
+  "require-dev": {
+    "laravel/pint": "^1.32",
+    "phpstan/extension-installer": "^1.4",
+    "phpstan/phpstan": "^2.2",
+    "phpstan/phpstan-deprecation-rules": "^2.0",
+    "phpstan/phpstan-phpunit": "^2.1",
+    "phpstan/phpstan-strict-rules": "^2.1",
+    "phpunit/phpunit": "^12.5"
+  },
+  "suggest": {
+    "ext-intl": "compares names and keys in Unicode Normalization Form C, as the specification asks"
+  },
+  "config": {
+    "allow-plugins": {
+      "phpstan/extension-installer": true
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "lint": "pint --test",
+    "fix": "pint",
+    "analyse": "phpstan analyse --memory-limit=1G",
+    "test": "phpunit",
+    "coverage": "XDEBUG_MODE=coverage phpunit --coverage-text --coverage-filter src",
+    "check": [
+      "@lint",
+      "@analyse",
+      "@test"
+    ]
+  },
+  "keywords": [
+    "messageformat",
+    "messageformat2",
+    "mf2",
+    "icu",
+    "unicode",
+    "i18n",
+    "parser"
+  ]
+}
